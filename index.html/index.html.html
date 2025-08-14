@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, MAHI 🎂💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;
+  --accent:#ff83b7;
+  --accent2:#ffd166;
+  --text:#e9eef7;
+  --muted:#9fb3cc;
+}
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:'Poppins',sans-serif; display:grid; place-items:center; overflow-x:hidden;}
+body{background: radial-gradient(1200px 600px at 70% -10%, #1a2140 0%, transparent 60%), radial-gradient(900px 600px at 10% 110%, #1f2a4f 0%, transparent 60%), var(--bg); color:var(--text);}
+
+.wrap{position:relative; width:min(920px,94vw); margin:auto; padding:24px 0 56px;}
+h1.title{font-family:'Great Vibes',cursive; font-size:clamp(40px,9vw,86px); text-align:center; margin:10px 0 18px; color:white; text-shadow:0 2px 14px rgba(255,131,183,.35);}
+.title .name{font-family:'Poppins',sans-serif; font-weight:800; color:var(--accent); letter-spacing:2px;}
+.sub{ text-align:center; margin-top:-6px; color:var(--muted); font-weight:500; }
+
+.scene{ perspective:1400px; width:min(760px,92vw); margin:28px auto;}
+.card{position:relative; width:100%; height:min(520px,calc(100vh - 240px)); transform-style:preserve-3d; transition:transform .9s cubic-bezier(.2,.7,.1,1); border-radius:24px; box-shadow:0 18px 60px rgba(0,0,0,.45);}
+.card.flip{transform:rotateY(180deg);}
+.face{position:absolute; inset:0; backface-visibility:hidden; border-radius:24px; overflow:hidden;}
+
+.front{background: linear-gradient(135deg,#1a2644,#0c1324); display:grid; grid-template-rows:1fr auto auto 1fr; align-items:center; justify-items:center; padding:28px;}
+.front .cake{font-size: clamp(42px,8vw,80px);}
+.front p{max-width:58ch; text-align:center; margin:10px 0 14px; font-weight:400;}
+.front .hint{ font-size:.95rem; color:var(--muted) }
+.btn{cursor:pointer; border:none; border-radius:999px; padding:14px 22px; font-weight:700; background:linear-gradient(180deg,var(--accent),#ff579f); color:#0b0b13;}
+.btn:hover{transform:translateY(-2px);}
+
+.back{ transform: rotateY(180deg); background:linear-gradient(135deg,#0f172a,#060914); padding:28px; display:grid; place-items:center;}
+.panel{ width:min(620px,90%); background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:22px; padding:22px 20px 28px; text-align:center;}
+.panel h2{ font-size:clamp(24px,4.8vw,36px); margin:.2rem 0 .4rem;}
+.panel p{ margin:8px 6px 18px;}
+.cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px;}
+.cta .yes{background:linear-gradient(180deg,#7bed8d,#2dd36f); color:#072012;}
+.cta .no{background:linear-gradient(180deg,#ffd166,#ff9f1c); color:#2a1404;}
+.footer{ margin-top:22px; font-size:.95rem; color:var(--muted);}
+
+/* Modal */
+.modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.65); z-index:30;}
+.modal.show{display:grid;}
+.modal-box{background:#0b1222; padding:26px 22px; width:min(560px,92vw); text-align:center; border-radius:22px;}
+.close{margin-top:10px; background:#7aa2ff; color:#071026;}
+
+/* Confetti */
+.confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+.c{position:absolute; width:10px; height:18px; opacity:.9; animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(120vh) rotate(720deg); opacity:1;}}
+
+/* Floating hearts */
+.heart-bg{position:fixed; inset:0; pointer-events:none; z-index:0;}
+.heart{position:absolute; width:12px; height:12px; background:red; transform:rotate(45deg); animation:floatHeart linear infinite;}
+.heart:before,.heart:after{content:""; position:absolute; width:12px; height:12px; background:red; border-radius:50%;}
+.heart:before{ top:-6px; left:0;}
+.heart:after{ left:6px; top:0;}
+@keyframes floatHeart{0%{ transform: translateY(120vh) rotate(0deg) scale(0.5); opacity:0 }50%{ opacity:1 }100%{ transform: translateY(-20vh) rotate(360deg) scale(1); opacity:0 }}
+/* Fireworks */
+.fire{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:25 }
+.spark{ position:absolute; width:6px; height:6px; border-radius:50%; opacity:0; animation:boom .9s ease-out forwards }
+@keyframes boom{0%{transform:scale(.4); opacity:0}35%{opacity:1}100%{transform:scale(1.1);opacity:0}}
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<div class="heart-bg" id="hearts"></div>
+<div class="fire" id="fire"></div>
+
+<main class="wrap">
+<h1 class="title">Happy Birthday, <span class="name">MAHI</span>! 🎉</h1>
+<div class="sub">May your day be as beautiful as you — filled with love, laughter, and surprises.</div>
+
+<section class="scene">
+  <div class="card" id="card">
+    <!-- FRONT -->
+    <div class="face front">
+      <div></div>
+      <div class="cake">🎂✨</div>
+      <p id="frontText"></p>
+      <button class="btn" id="openBack">Tap to open ✨</button>
+      <div class="hint">(There's a little surprise inside)</div>
+      <div></div>
+    </div>
+
+    <!-- BACK -->
+    <div class="face back">
+      <div class="panel">
+        <h2>Something I want to say… 💬</h2>
+        <p id="backText"></p>
+        <h2 style="font-family:'Great Vibes',cursive;">Will you be mine? 💍</h2>
+        <div class="cta">
+          <button class="btn yes" id="yesBtn">Yes</button>
+          <button class="btn no" id="noBtn">No</button>
+          <button class="btn" id="flipBack">Back</button>
+        </div>
+        <div class="footer">— Mr.Perfect 💗</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="yayModal">
+  <div class="modal-box">
+    <h3>She said YES! 🥳</h3>
+    <p>Thank you, MAHI. Here’s to a new beginning! 💖</p>
+    <button class="btn close" id="closeModal">Close</button>
+  </div>
+</div>
+
+<script>
+const card = document.getElementById('card');
+const openBack = document.getElementById('openBack');
+const flipBack = document.getElementById('flipBack');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const modal = document.getElementById('yayModal');
+const closeModal = document.getElementById('closeModal');
+
+function typeText(el,text,speed=40){
+  el.textContent='';
+  let i=0;
+  function type(){ if(i<text.length){el.textContent+=text[i++]; setTimeout(type,speed);} }
+  type();
+}
+
+// Front and back typing
+typeText(document.getElementById('frontText'),"Dear MAHI, may all your dreams shine bright. I love you so much, my pretty little baby — today, tomorrow, always.");
+openBack.addEventListener('click',()=>{
+  card.classList.add('flip');
+  typeText(document.getElementById('backText'),"MAHI, I see you as someone very special in my life. Will you be my partner?");
+});
+flipBack.addEventListener('click',()=> card.classList.remove('flip'));
+
+// No button moves
+noBtn.addEventListener('mouseenter',()=>{
+  const parent=noBtn.parentElement;
+  const rX=Math.floor(Math.random()*(parent.clientWidth-noBtn.offsetWidth));
+  const rY=Math.floor(Math.random()*30);
+  noBtn.style.position='relative';
+  noBtn.style.left=rX+'px';
+  noBtn.style.top=rY+'px';
+});
+noBtn.addEventListener('click',()=> alert("Oh! I understand… 💔"));
+
+// Yes button
+yesBtn.addEventListener('click',()=>{
+  modal.classList.add('show');
+  boomFireworks();
+});
+closeModal.addEventListener('click',()=> modal.classList.remove('show'));
+
+// Confetti
+(function makeConfetti(){
+  const root=document.getElementById('confetti');
+  const colors=['#ff6bcb','#ffd166','#7bed8d','#70a1ff','#f8a5c2','#f6e58d'];
+  for(let i=0;i<120;i++){
+    const e=document.createElement('div'); e.className='c';
+    const size=6+Math.random()*12;
+    e.style.width=size+'px';
+    e.style.height=(size*1.6)+'px';
+    e.style.left=Math.random()*100+'%';
+    e.style.background=colors[i%colors.length];
+    e.style.animationDuration=(6+Math.random()*6)+'s';
+    e.style.animationDelay=(Math.random()*3)+'s';
+    root.appendChild(e);
+  }
+})();
+
+// Hearts
+(function makeHearts(){
+  const heartContainer=document.getElementById('hearts');
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div'); h.className='heart';
+    h.style.left=Math.random()*100+'%';
+    const size=8+Math.random()*12;
+    h.style.width=h.style.height=size+'px';
+    h.style.animationDuration=(5+Math.random()*5)+'s';
+    h.style.animationDelay=(Math.random()*5)+'s';
+    heartContainer.appendChild(h);
+  }
+})();
+
+// Fireworks
+function boomFireworks(){
+  const fire=document.getElementById('fire');
+  for(let i=0;i<8;i++) setTimeout(()=> spawn(), i*150);
+  function spawn(){
+    const cx=30+Math.random()*40;
+    const cy=20+Math.random()*50;
+    for(let k=0;k<30;k++){
+      const s=document.createElement('div'); s.className='spark';
+      s.style.left=cx+'vw'; s.style.top=cy+'vh'; s.style.background='pink';
+      const t=k/30*Math.PI*2;
+      const x=16*Math.pow(Math.sin(t),3)*1.5;
+      const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*1.5;
+      fire.appendChild(s);
+      requestAnimationFrame(()=>{s.style.opacity=1; s.style.transform=`translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1)`});
+      setTimeout(()=>s.remove(),1200);
+    }
+  }
+}
+</script>
+</body>
+</html>
